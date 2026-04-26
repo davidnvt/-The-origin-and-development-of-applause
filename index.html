@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The origin and development of applause | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #b8860b;
+            --accent-light: #fef5e6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 55%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); }
+        .quiz-section { width: 45%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: #8b5a2b; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.5rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.65; margin-bottom: 0.9rem; text-align: justify; }
+        .para-with-drop { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+        .para-label { font-weight: 800; font-size: 0.9rem; background: #eef2f9; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 30px; flex-shrink: 0; color: #8b5a2b; }
+        .para-content { flex: 1; }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            text-align: left;
+            padding: 5px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            display: inline-block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: #2c9c6e; }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid #2c9c6e; color: #1f5e3a; cursor: grab; }
+        
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid #b8860b;
+            border-radius: 40px;
+            padding: 5px 16px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .heading-drag:active { cursor: grabbing; }
+        
+        .mcq-group { background: #faf9fe; border-radius: 20px; padding: 12px; margin: 10px 0; }
+        .mcq-option { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.74rem; }
+        .mcq-option input { width: 18px; height: 18px; cursor: pointer; }
+        .summary-input { display: inline-block; width: 120px; margin: 0 5px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        
+        .btn-submit { background: #8b5a2b; color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; }
+        .btn-submit:hover { background: #6b3f1c; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 8px; border-left: 4px solid var(--accent); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-hands-clapping"></i> The origin and development of applause</h1>
+            <div class="subtitle" style="font-size:0.7rem; color:#5b7a9a;">Whether you clap, cheer or whistle a great public performance, you are following a long tradition</div>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A-G)</span>
+            </div>
+        </div>
+
+        <!-- Paragraph A -->
+        <div class="para-with-drop"><div class="para-label">A</div><div class="para-content"><span class="drop-slot-passage" data-para="14" id="drop-14"></span><p><strong>A.</strong> Scholars aren't quite sure about the origins of applause, but the form that is still most common, clapping the hands together, was formalized in Western culture during and after performances. During the time of the Roman Republic (509BC – 27BC) the common way to end a play was for the chief actor to yell 'Valete et plaudite!' ('Goodbye and applause!') thus signaling to the audience that it was time for them to give praise by striking hands and making explosive noise. It's no surprise, then, that this became a means of crowd manipulation. Rome saw the rise of a professional class of laudiceni, or 'people who clapped for their dinner', hired to infiltrate crowds and manipulate their reaction to performances. Actors would hire a dozen or so people to spread out among their audiences and prolong the applause, or, if they were feeling especially bold, to start 'spontaneous' chants and shouts of praise.</p></div></div>
+
+        <div class="para-with-drop"><div class="para-label">B</div><div class="para-content"><span class="drop-slot-passage" data-para="15" id="drop-15"></span><p><strong>B.</strong> The Roman Republic came to an end and was replaced by the Roman Empire (27 BC – 476 AD) where applause became a way for leaders to interact directly with their citizens. One of the chief methods they used to estimate their standing with the people was gauging the greetings they got when they entered the arena. Leaders became astute at reading the volume, the rhythm, and the length of the crowd's claps for clues about how well they were doing as officials and lawmakers. 'We should think of it as an ancient type of opinion poll,' says Greg Aldrete, a professor of history. 'This is how you gauge the people.' Roman leaders were gathering data about people by listening to applause.</p></div></div>
+
+        <div class="para-with-drop"><div class="para-label">C</div><div class="para-content"><span class="drop-slot-passage" data-para="16" id="drop-16"></span><p><strong>C.</strong> Clever leaders of the ancient world researched their rivals, too. Cicero, the Roman lawyer, would send friends to stand around outside the arena, taking notes to see what kind of greeting each official got when he entered, the better to see who was beloved by the people, and who was not. They had a lot of information to assess. 'Ancient crowds were more interactive than they are today,' Aldrete points out. 'There was a lot of back and forth between speakers and crowds.' And particularly, in the Greco-Roman world, crowds, especially in cities, were really good at communicating messages through rhythmic clapping, sometimes coupled with shouts. The coding was, he says, invaluable when assessing an arena's fortunes.</p></div></div>
+
+        <div class="para-with-drop"><div class="para-label">D</div><div class="para-content"><span class="drop-slot-passage" data-para="17" id="drop-17"></span><p><strong>D.</strong> Around the first centuries AD, those systems of applause became more and more elaborate. Applause no longer meant, simply, 'claps'. While Greco-Roman audiences certainly smacked their palms together the same way we do today, their overall strategies of applause were much more varied than clapping alone. Crowds expressed degrees of approval of the person or persons before them, ranging from claps, to snaps (of the finger and thumb), to waves (of the edge of the toga). The emperor Aurelian decided to replace this gesture by waving a special handkerchief instead, a prop which he then distributed to all Roman citizens, so they would never be without a way to praise him.</p></div></div>
+
+        <div class="para-with-drop"><div class="para-label">E</div><div class="para-content"><span class="drop-slot-passage" data-para="18" id="drop-18"></span><p><strong>E.</strong> Although style of applause may have changed over the centuries, the need to manipulate remained. 16th-century French poet Jean Daurat is credited with bringing back the Roman practice of hiring professional applauders. In France, this group became known as a 'claque'. Daurat handed out tickets to his own performances to people who promised to applaud at the end. By the early 1820s, claques had become institutionalized, with an agency in Paris specializing in the distribution of the claqueurs' services. The historian William B. Cohen describes the intricate price lists agencies of this kind would hand out to potential patrons: polite clapping would cost this many francs, enthusiastic applause would cost this many. The claque also underwent a kind of classification: the rieurs (laughers) would laugh loudly at the jokes; the pleureurs (criers) would feign tears in reaction to performances; the commissaires (officers) would learn a play or a piece of music by heart and then call attention to its best parts. The practice spread to Milan, to Vienna, and to London before falling out of fashion. The claque lost its power once people became aware of its tricks.</p></div></div>
+
+        <div class="para-with-drop"><div class="para-label">F</div><div class="para-content"><span class="drop-slot-passage" data-para="19" id="drop-19"></span><p><strong>F.</strong> And clapping itself evolved. In the 18th century, symphonies and concerts became more serious, aligning themselves with the reverence and spirituality associated with religious ceremonies. Knowing when to maintain silence, as well as when to clap, became a mark of sophistication, a kind of code for audiences to learn. Applause became a matter of 'do' or 'don't', so losing many old shades of meaning. Those changes changed performers, too. Applause became much less of a true dialogue with an audience, especially so with opera, where the singers saw it as part of a basic transaction with the crowd. So by the time the 19th century arrived, applause had become standardized and institutionalized, and had become an expectation rather than the reward it used to be.</p></div></div>
+
+        <div class="para-with-drop"><div class="para-label">G</div><div class="para-content"><span class="drop-slot-passage" data-para="20" id="drop-20"></span><p><strong>G.</strong> In the 21st century we're reinventing applause, to make it what it used to be: a coded form of communication. More and more the digital world allows us to link and share through our devices. By connecting with others in this way, we become part of the performance by participating in it, demonstrating our appreciation by amplifying and extending the show through commenting and praising, but our kind of applause matters more now, in many ways, because it is no longer momentary and short-lived, but is far more permanent instead.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- HEADINGS i-x ----------
+    const headingFullTexts = [
+        { numeral: "i", text: "i The impact of musical performance on the etiquette of applause" },
+        { numeral: "ii", text: "ii The negative effects of applause on a kind of public performer" },
+        { numeral: "iii", text: "iii The initial emergence of applause as a behaviour in the theatre" },
+        { numeral: "iv", text: "iv A form of applause that is more far-reaching than ever before" },
+        { numeral: "v", text: "v The use of applause by political figures to value their own popularity" },
+        { numeral: "vi", text: "vi How music can influence an audience's level of applause" },
+        { numeral: "vii", text: "vii The different methods of applause employed in ancient times, besides clapping" },
+        { numeral: "viii", text: "viii The re-emergence and disappearance of fake appreciation" },
+        { numeral: "ix", text: "ix How the theatrical world copied the world of politics in giving applause" },
+        { numeral: "x", text: "x The use of applause in working out how popular an opponent was" }
+    ];
+    // Correct headings for A(14) -> iii, B(15)->v, C(16)->x, D(17)->vii, E(18)->viii, F(19)->i, G(20)->iv
+    const correctHeadingMap = { q14: "iii", q15: "v", q16: "x", q17: "vii", q18: "viii", q19: "i", q20: "iv" };
+    
+    // MCQ claque: correct options A and D
+    const claqueCorrect = { A: true, D: true }; // B,C,E false
+    
+    // Summary completion 23-26
+    const summaryCorrect = { q23: "silence", q24: "opera", q25: "reward", q26: "permanent" };
+    
+    let user = { q14:"", q15:"", q16:"", q17:"", q18:"", q19:"", q20:"", mcqChecked: { A: false, B: false, C: false, D: false, E: false }, q23:"", q24:"", q25:"", q26:"" };
+    let submitted = false;
+    let dragHeadingNumeral = null;
+    
+    // Helper explanations
+    function getHeadingExplanation(paraNum, userNumeral) {
+        const correct = correctHeadingMap[`q${paraNum}`];
+        let reason = "";
+        switch(paraNum) {
+            case 14: reason = "Paragraph A focuses on the origins of clapping in Roman theatre, actor signalling for applause and hired clappers → 'The initial emergence of applause as a behaviour in the theatre' (iii)."; break;
+            case 15: reason = "Paragraph B explains how Roman leaders used applause to gauge their popularity → 'The use of applause by political figures to value their own popularity' (v)."; break;
+            case 16: reason = "Paragraph C describes Cicero sending friends to assess rivals' greetings → 'The use of applause in working out how popular an opponent was' (x)."; break;
+            case 17: reason = "Paragraph D mentions varied applause methods: snaps, waves of toga, handkerchief → 'The different methods of applause employed in ancient times, besides clapping' (vii)."; break;
+            case 18: reason = "Paragraph E covers the return of hired applauders (claque) in 16th-century France and its decline → 'The re-emergence and disappearance of fake appreciation' (viii)."; break;
+            case 19: reason = "Paragraph F explains how 18th-century concert etiquette changed, silence vs clapping, opera, losing dialogue → 'The impact of musical performance on the etiquette of applause' (i)."; break;
+            case 20: reason = "Paragraph G highlights digital applause, permanent and far-reaching → 'A form of applause that is more far-reaching than ever before' (iv)."; break;
+            default: reason = "Refer to paragraph content.";
+        }
+        return `<strong>${userNumeral === correct ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your heading: ${userNumeral || '(none)'}<br>Correct heading: ${correct}<br><br>📖 Explanation: ${reason}`;
+    }
+
+    function getClaqueExplanation() {
+        let userSelected = [];
+        if (user.mcqChecked.A) userSelected.push("A");
+        if (user.mcqChecked.B) userSelected.push("B");
+        if (user.mcqChecked.C) userSelected.push("C");
+        if (user.mcqChecked.D) userSelected.push("D");
+        if (user.mcqChecked.E) userSelected.push("E");
+        let isACorrect = user.mcqChecked.A === true;
+        let isDCorrect = user.mcqChecked.D === true;
+        let bothOk = (isACorrect && isDCorrect && !user.mcqChecked.B && !user.mcqChecked.C && !user.mcqChecked.E);
+        let explanation = `Your choices: ${userSelected.length ? userSelected.join(', ') : 'none'}.<br>`;
+        explanation += `✅ Correct statements: A (first appeared in 16th-century France) and D (claqueurs divided into categories: rieurs, pleureurs, commissaires).<br>`;
+        explanation += `❌ B is false (it did become widespread, spread to other countries); C false (prices depended on type of applause, not fame of client); E false (spread to Milan, Vienna, London).<br>`;
+        explanation += `📖 Source: Paragraph E – '16th-century French poet Jean Daurat ... claque', 'classification: rieurs, pleureurs, commissaires'.`;
+        let points = (isACorrect ? 1 : 0) + (isDCorrect ? 1 : 0);
+        if(user.mcqChecked.B || user.mcqChecked.C || user.mcqChecked.E) points = 0; // selecting wrong invalidates both? Actually in IELTS choose two correct only if exactly A and D. If any extra wrong, marks deducted. Usually no partial. We award max 2 only if both correct and no extra. But for scoring we make strict: exactly A and D => 2 points else 0.
+        let finalPoints = (isACorrect && isDCorrect && !user.mcqChecked.B && !user.mcqChecked.C && !user.mcqChecked.E) ? 2 : 0;
+        let resultText = (finalPoints === 2) ? "✅ Both correct" : "❌ At least one mistake or extra wrong selection";
+        return `<strong>${resultText} (2 points possible)</strong><br>${explanation}<br>${finalPoints === 2 ? '✔ Full credit' : '✘ No points for this section'}`;
+    }
+    
+    function getSummaryExplanation(qNum, answer) {
+        const correct = summaryCorrect[`q${qNum}`];
+        let detail = "";
+        if (qNum === 23) detail = "Paragraph F: 'Knowing when to maintain silence, as well as when to clap, became a mark of sophistication' → 'silence'.";
+        else if (qNum === 24) detail = "Paragraph F: 'especially so with opera, where the singers saw it as part of a basic transaction' → 'opera'.";
+        else if (qNum === 25) detail = "Paragraph F: 'had become an expectation rather than the reward it used to be' → 'reward'.";
+        else if (qNum === 26) detail = "Paragraph G: 'far more permanent instead' → 'permanent'.";
+        return `<strong>${answer === correct ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: "${answer || 'blank'}"<br>Correct: "${correct}"<br><br>📖 ${detail}`;
+    }
+    
+    // Drag & drop handlers (reused from style)
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) {
+            dragHeadingNumeral = card.getAttribute('data-heading-num');
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+            card.classList.add('dragging');
+            return;
+        }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingNum = user[`q${paraId}`];
+            if (headingNum) {
+                dragHeadingNumeral = headingNum;
+                e.dataTransfer.setData("text/plain", headingNum);
+                e.target.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) card.classList.remove('dragging');
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) dropSlot.classList.remove('dragging');
+        dragHeadingNumeral = null;
+    }
+    function onDragOver(e) { e.preventDefault(); const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.add('drag-over'); }
+    function onDragLeave(e) { const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.remove('drag-over'); }
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!newNumeral) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldNumeral = user[`q${paraId}`];
+            if (oldNumeral === newNumeral) return;
+            if (oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+            if (draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[`q${paraId}`] = newNumeral;
+            const fullText = headingFullTexts.find(h => h.numeral === newNumeral)?.text || newNumeral;
+            dropSlot.innerHTML = fullText;
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if (container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!headingNum) return;
+            let paraToClear = null;
+            for (let i = 14; i <= 20; i++) if (user[`q${i}`] === headingNum) { paraToClear = i; break; }
+            if (paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if (slot) { slot.innerHTML = `<strong>${paraToClear}</strong>`; slot.classList.remove('filled'); slot.setAttribute('draggable', 'false'); }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        if (container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = headingFullTexts.find(h => h.numeral === numeral);
+        if (!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const usedNumerals = [];
+        for (let i = 14; i <= 20; i++) if (user[`q${i}`]) usedNumerals.push(user[`q${i}`]);
+        headingFullTexts.forEach(h => {
+            if (!usedNumerals.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+    
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–20 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraphs. Drag from a paragraph back to the list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        // MCQ Two correct answers for claque
+        let mcqHtml = `<div class="quiz-card"><div class="section-title">🎭 Questions 21–22 (Choose TWO correct answers)</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+            Which <strong>TWO</strong> of the following statements are true of the 'claque' in France?<br>
+            Select two letters.
+        </div>
+        <div class="mcq-group">
+            <div class="mcq-option"><input type="checkbox" id="mcqA" value="A" ${submitted ? 'disabled' : ''} ${user.mcqChecked.A ? 'checked' : ''}><label for="mcqA"> A. As a practice in France, it first appeared in the 16th century.</label></div>
+            <div class="mcq-option"><input type="checkbox" id="mcqB" value="B" ${submitted ? 'disabled' : ''} ${user.mcqChecked.B ? 'checked' : ''}><label for="mcqB"> B. It did not become a widespread practice within France.</label></div>
+            <div class="mcq-option"><input type="checkbox" id="mcqC" value="C" ${submitted ? 'disabled' : ''} ${user.mcqChecked.C ? 'checked' : ''}><label for="mcqC"> C. The cost of hire depended on the fame of the client.</label></div>
+            <div class="mcq-option"><input type="checkbox" id="mcqD" value="D" ${submitted ? 'disabled' : ''} ${user.mcqChecked.D ? 'checked' : ''}><label for="mcqD"> D. Claqueurs were divided into different categories.</label></div>
+            <div class="mcq-option"><input type="checkbox" id="mcqE" value="E" ${submitted ? 'disabled' : ''} ${user.mcqChecked.E ? 'checked' : ''}><label for="mcqE"> E. The practice did not extend beyond France to other countries.</label></div>
+        </div>
+        <div id="exp-claque" class="explanation-box"></div></div>`;
+        
+        // Summary 23-26
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 23–26 (Summary Completion)</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+            Complete the sentences. Write <strong>ONE WORD ONLY</strong> from the text for each answer.
+        </div>
+        <div style="font-size:0.73rem; line-height:1.55;">
+            <strong>23.</strong> In the 18th century, people could show their superiority by understanding when either 
+            <span class="summary-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> or applause was appropriate.<br><br>
+            <strong>24.</strong> Performers in the 18th century, in particular those singing in the 
+            <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span>, no longer had a meaningful dialogue with their audiences.<br><br>
+            <strong>25.</strong> In the 19th century, applause was no longer offered as a 
+            <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span> to performers.<br><br>
+            <strong>26.</strong> Nowadays our expressions of approval are seen as 
+            <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> in comparison to the applause of the past.
+        </div>
+        <div id="exp-summary" class="explanation-box"></div></div>`;
+        
+        container.innerHTML = headingsHtml + mcqHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        for (let i = 14; i <= 20; i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if (slot) {
+                if (user[`q${i}`]) {
+                    const full = headingFullTexts.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`];
+                    slot.innerHTML = full;
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    slot.innerHTML = `<strong>${i}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+            }
+        }
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver);
+            slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop);
+            slot.removeEventListener('dragstart', onDragStart);
+            slot.removeEventListener('dragend', onDragEnd);
+            slot.addEventListener('dragover', onDragOver);
+            slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop);
+            slot.addEventListener('dragstart', onDragStart);
+            slot.addEventListener('dragend', onDragEnd);
+        });
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if (headingsContainer) {
+            headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+        if (!submitted) {
+            // bind MCQ changes
+            ['A','B','C','D','E'].forEach(letter => {
+                const cb = document.getElementById(`mcq${letter}`);
+                if(cb) cb.addEventListener('change', (e) => { user.mcqChecked[letter] = e.target.checked; });
+            });
+            for (let i = 23; i <= 26; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) inp.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // headings 14-20
+        for (let i = 14; i <= 20; i++) {
+            const correct = correctHeadingMap[`q${i}`];
+            if (user[`q${i}`] === correct) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (!expDiv) {
+                expDiv = document.createElement('div');
+                expDiv.id = `exp-${i}`;
+                expDiv.className = 'explanation-box';
+                const parent = document.getElementById(`drop-${i}`)?.parentElement?.parentElement;
+                if (parent) parent.appendChild(expDiv);
+            }
+            if (expDiv) {
+                expDiv.innerHTML = getHeadingExplanation(i, user[`q${i}`]);
+                expDiv.classList.add('show');
+            }
+        }
+        // MCQ claque scoring: only if exactly A and D selected and no others
+        let aSel = user.mcqChecked.A, dSel = user.mcqChecked.D;
+        let bSel = user.mcqChecked.B, cSel = user.mcqChecked.C, eSel = user.mcqChecked.E;
+        let mcqPoints = (aSel && dSel && !bSel && !cSel && !eSel) ? 2 : 0;
+        totalScore += mcqPoints;
+        const claqueExp = document.getElementById('exp-claque');
+        if (claqueExp) { claqueExp.innerHTML = getClaqueExplanation(); claqueExp.classList.add('show'); }
+        
+        // summary 23-26
+        for (let i = 23; i <= 26; i++) {
+            const ans = user[`q${i}`] || "";
+            const correctAns = summaryCorrect[`q${i}`];
+            if (ans === correctAns) totalScore++;
+            let sumDiv = document.getElementById(`exp-sum-${i}`);
+            if (!sumDiv) {
+                const parentDiv = document.getElementById('exp-summary');
+                if(parentDiv) {
+                    const newDiv = document.createElement('div');
+                    newDiv.id = `exp-sum-${i}`;
+                    newDiv.className = 'explanation-box';
+                    parentDiv.appendChild(newDiv);
+                    sumDiv = newDiv;
+                }
+            }
+            if (sumDiv) { sumDiv.innerHTML = getSummaryExplanation(i, ans); sumDiv.classList.add('show'); }
+        }
+        const summaryBox = document.getElementById('exp-summary');
+        if(summaryBox) summaryBox.classList.add('show');
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('select, input, .heading-drag, .drop-slot-passage, button:not(#resetQuizBtn)').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+    
+    function resetAll() {
+        user = { q14:"", q15:"", q16:"", q17:"", q18:"", q19:"", q20:"", mcqChecked: { A: false, B: false, C: false, D: false, E: false }, q23:"", q24:"", q25:"", q26:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
